@@ -25,7 +25,7 @@ Console.WriteLine($"Subtract({value1}, {value2}) = {client.Subtract(value1, valu
 Console.WriteLine($"Multiply({value1}, {value2}) = {client.Multiply(value1, value2)}");
 Console.WriteLine($"Divide({value1}, {value2})   = {client.Divide(value1, value2)}");
 
-// TODO (Step 2): Call client.Power(value1, value2) and client.SquareRoot(value1)
-// and print their results to the console!
+Console.WriteLine($"Power({value1}, {value2})      = {client.Power(value1, value2)}");
+Console.WriteLine($"SquareRoot({value1})         = {client.SquareRoot(value1)}");
 
 ((IClientChannel)client).Close();
