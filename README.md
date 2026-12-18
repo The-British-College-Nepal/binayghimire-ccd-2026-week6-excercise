@@ -3,61 +3,39 @@
 **The British College Nepal (Leeds Beckett University) · Sudan Pudasaini**
 
 ```
-Progress: [██████░░░░░░░░░░░░] Step 1 of 3 (In Progress)
+Progress: [████████████░░░░░░] Step 2 of 3 (In Progress)
 ```
 
 ---
 
-> [!IMPORTANT]
-> ### 🏷️ Repository Creation & Naming Convention
-> Before writing any code, create your own copy of this lab repository:
-> 1. Click the green **"Use this template"** ➡️ **"Create a new repository"** button at the top right of this page.
-> 2. **Owner:** Select **`The-British-College-Nepal`** (or your own GitHub account).
-> 3. **Repository Name:** You **MUST** follow this exact naming format:
->    ```text
->    <your-name>-ccd-2026-week6-exercise
->    ```
->    * ✅ **Correct:** `sudan-ccd-2026-week6-exercise`, `aakansha-ccd-2026-week6-exercise`
->    * ❌ **Incorrect:** `week6`, `wcf-lab`, `my-repo`
-> 4. **Visibility:** Select **Public** and click **"Create repository"**.
-> 5. Clone your new repository:
->    ```bash
->    git clone https://github.com/The-British-College-Nepal/<your-name>-ccd-2026-week6-exercise.git
->    cd <your-name>-ccd-2026-week6-exercise
->    ```
+## 🎉 Step 1 Complete! Now Update & Test Your WCF Client (`ClientCalc`)
+
+Your `Service1` WCF operations passed automated testing! Now you will update the console client so it calls your new `Power` and `SquareRoot` operations against the running SOAP service.
 
 ---
 
-## 🎯 Lab Overview
-In this cross-platform PaaS lab (**macOS, Windows, Linux — no Visual Studio required**), you will extend a **`.NET 8 + CoreWCF`** SOAP Web Service, update a C# Console Client, and deploy the service to **AWS Elastic Beanstalk**.
+## 📝 Step 2: Update `ClientCalc/Program.cs` & Verify End-to-End Locally
 
-Just like GitHub Skills:
-1. Work in a feature branch (`./start_exercise.sh`).
-2. Test locally with `dotnet test`.
-3. Merge into `main` and push to GitHub.
-4. GitHub Actions evaluates your code and **automatically unlocks Step 2!**
-
----
-
-## 📝 Step 1: Implement Extended WCF Operations (`Power` & `SquareRoot`)
-
-Open [`ServiceCalc/IService1.cs`](ServiceCalc/IService1.cs) and [`ServiceCalc/Service1.cs`](ServiceCalc/Service1.cs).
-
-### Your Step 1 Tasks:
-1. Notice `[ServiceContract]` and `[OperationContract]` already expose `Add`, `Subtract`, `Multiply`, `Divide`, `Power`, and `SquareRoot`.
-2. In [`ServiceCalc/Service1.cs`](ServiceCalc/Service1.cs), implement:
-   * `Power(double baseNum, double exponent)` → return `Math.Pow(baseNum, exponent)`.
-   * `SquareRoot(double n)` → if `n < 0`, throw `new FaultException("Cannot compute square root of a negative number.");` otherwise return `Math.Sqrt(n)`.
-3. **Run Step 1 tests locally:**
+1. Create a Step 2 branch:
    ```bash
-   dotnet test --filter FullyQualifiedName~Step1ContractTests
+   git pull origin main
+   git checkout -b feature/step2-wcf-client
    ```
-4. **Commit, Merge to `main` & Push:**
+2. Open [`ClientCalc/Program.cs`](ClientCalc/Program.cs) and replace the `// TODO (Step 2)` comment so your client calls `client.Power(value1, value2)` and `client.SquareRoot(value1)` and prints both results.
+3. Verify the full test suite and client build locally:
    ```bash
-   git add ServiceCalc/Service1.cs
-   git commit -m "feat(step1): implement Power and SquareRoot WCF operations"
+   dotnet test
+   dotnet build ClientCalc/ClientCalc.csproj
+   ```
+4. **Live Local Smoke Test (two terminals):**
+   * Terminal 1: `dotnet run --project ServiceCalc` (check `http://localhost:5000/` and `http://localhost:5000/Service1.svc?wsdl`).
+   * Terminal 2: `dotnet run --project ClientCalc` (press Enter for default URL, enter `9` and `2`).
+5. **Commit, Merge to `main` & Push:**
+   ```bash
+   git add ClientCalc/Program.cs
+   git commit -m "feat(step2): call Power and SquareRoot in WCF console client"
    git checkout main
-   git merge feature/step1-wcf-service
+   git merge feature/step2-wcf-client
    git push origin main
    ```
-5. Check **Actions** on GitHub. When green, run `git pull origin main` to unlock **Step 2**!
+6. Wait for GitHub Actions to pass, then run `git pull origin main` to unlock **Step 3 (AWS Elastic Beanstalk Deployment)**!
