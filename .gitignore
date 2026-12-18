@@ -1,0 +1,19 @@
+# .NET build artifacts
+bin/
+obj/
+publish/
+*.user
+*.suo
+*.zip
+
+# Cloud credentials & secrets
+.aws/
+.env
+*.pem
+*.key
+
+# OS / IDE
+.DS_Store
+.vs/
+.vscode/
+.idea/

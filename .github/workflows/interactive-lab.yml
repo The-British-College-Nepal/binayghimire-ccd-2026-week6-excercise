@@ -1,0 +1,33 @@
+name: "CCD Week 6: WCF C# on AWS Elastic Beanstalk"
+
+on:
+  push:
+    branches:
+      - "**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  grade_and_advance:
+    if: ${{ !github.event.repository.is_template }}
+    name: "Evaluate Code & Advance Step"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Run Evaluator & Step Tracker
+        run: |
+          chmod +x .github/scripts/check_progress.sh
+          ./.github/scripts/check_progress.sh
