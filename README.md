@@ -3,39 +3,45 @@
 **The British College Nepal (Leeds Beckett University) · Sudan Pudasaini**
 
 ```
-Progress: [████████████░░░░░░] Step 2 of 3 (In Progress)
+Progress: [██████████████████] Step 3 of 3 (Final Step)
 ```
 
 ---
 
-## 🎉 Step 1 Complete! Now Update & Test Your WCF Client (`ClientCalc`)
+## 🚀 Step 3: Deploy Your WCF Service to AWS Elastic Beanstalk (PaaS)
 
-Your `Service1` WCF operations passed automated testing! Now you will update the console client so it calls your new `Power` and `SquareRoot` operations against the running SOAP service.
+Your WCF service and C# client work locally. Now publish and deploy `ServiceCalc` to **AWS Elastic Beanstalk** (100% AWS PaaS, no Visual Studio needed).
 
----
+### 1. Publish & Zip `ServiceCalc`
+* **macOS / Linux:**
+  ```bash
+  rm -rf publish servicecalc-eb.zip
+  dotnet publish ServiceCalc/ServiceCalc.csproj -c Release -o publish
+  cd publish && zip -r ../servicecalc-eb.zip . && cd ..
+  ```
+* **Windows (PowerShell):**
+  ```powershell
+  Remove-Item -Recurse -Force publish, servicecalc-eb.zip -ErrorAction SilentlyContinue
+  dotnet publish ServiceCalc/ServiceCalc.csproj -c Release -o publish
+  Compress-Archive -Path publish\* -DestinationPath servicecalc-eb.zip
+  ```
+*(Confirm `Procfile` and `ServiceCalc.dll` are at the top level of `servicecalc-eb.zip`.)*
 
-## 📝 Step 2: Update `ClientCalc/Program.cs` & Verify End-to-End Locally
+### 2. Deploy in AWS Console
+1. Open **AWS Console → Elastic Beanstalk → Create application / environment**.
+2. **Environment tier:** `Web server environment` · **Presets:** `Single instance (free tier eligible)`.
+3. **Platform:** `.NET Core on Linux` → `.NET 8 running on 64bit Amazon Linux 2023`.
+4. **Application code:** Upload `servicecalc-eb.zip`.
+5. Wait 3–5 minutes for **Health: Ok**, then open your Elastic Beanstalk URL (`http://<your-eb-domain>/` and `http://<your-eb-domain>/Service1.svc?wsdl`).
+6. Run `dotnet run --project ClientCalc` and paste `http://<your-eb-domain>/Service1.svc` to test all 6 WCF operations live on AWS!
+7. **Clean up:** In AWS Elastic Beanstalk Console, **Actions → Terminate environment** and delete the application.
 
-1. Create a Step 2 branch:
+### 3. Record Evidence & Push
+1. Open [`AWS_DEPLOYMENT.md`](AWS_DEPLOYMENT.md) and replace **every `TODO`** with your real AWS region, Elastic Beanstalk URL, WSDL URL, cleanup confirmation, and answers.
+2. Commit, merge, and push to `main`:
    ```bash
-   git pull origin main
-   git checkout -b feature/step2-wcf-client
-   ```
-2. Open [`ClientCalc/Program.cs`](ClientCalc/Program.cs) and replace the `// TODO (Step 2)` comment so your client calls `client.Power(value1, value2)` and `client.SquareRoot(value1)` and prints both results.
-3. Verify the full test suite and client build locally:
-   ```bash
-   dotnet test
-   dotnet build ClientCalc/ClientCalc.csproj
-   ```
-4. **Live Local Smoke Test (two terminals):**
-   * Terminal 1: `dotnet run --project ServiceCalc` (check `http://localhost:5000/` and `http://localhost:5000/Service1.svc?wsdl`).
-   * Terminal 2: `dotnet run --project ClientCalc` (press Enter for default URL, enter `9` and `2`).
-5. **Commit, Merge to `main` & Push:**
-   ```bash
-   git add ClientCalc/Program.cs
-   git commit -m "feat(step2): call Power and SquareRoot in WCF console client"
-   git checkout main
-   git merge feature/step2-wcf-client
+   git add AWS_DEPLOYMENT.md
+   git commit -m "docs(step3): record Week 6 AWS Elastic Beanstalk deployment evidence"
    git push origin main
    ```
-6. Wait for GitHub Actions to pass, then run `git pull origin main` to unlock **Step 3 (AWS Elastic Beanstalk Deployment)**!
+3. Run `git pull origin main` when Actions completes to receive your **Completion Badge**!
